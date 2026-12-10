@@ -1,0 +1,15 @@
+{
+  "requisitions_evaluated": 60,
+  "execution_latency_ms": 39.17,
+  "warehouse_stock_fulfilled_count": 8,
+  "po_issued_count": 52,
+  "overbill_variances_planted": 26,
+  "overbill_variances_caught": 26,
+  "three_way_match_detection_rate_pct": 100.0,
+  "redundant_stock_spend_avoided_usd": 59086.32,
+  "invoice_overcharge_blocked_usd": 33732.44,
+  "total_procurement_savings_usd": 92818.76,
+  "naive_auto_buy_leakage_usd": 56709.44,
+  "audit_chain_valid": true,
+  "make_blueprints_valid": true
+}

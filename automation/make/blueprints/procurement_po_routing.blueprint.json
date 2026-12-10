@@ -1,0 +1,81 @@
+{
+  "name": "VendorLoom — Procurement Intake, Multi-Quote Scoring & Approval Router",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 0, "y": 0, "name": "Requisition Intake Webhook" }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "http://vendorloom-api:8000/requisitions/process",
+        "method": "post",
+        "headers": [{ "name": "X-API-Key", "value": "{{connections.vendorloomKey}}" }],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{{1.body}}"
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0, "name": "Inventory & Quote Scorer" }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 600, "y": 0, "name": "Route PO Decision" }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "mapper": {
+                "url": "http://vendorloom-api:8000/audit",
+                "method": "get"
+              },
+              "metadata": {
+                "designer": { "x": 900, "y": -100, "name": "PO Issued Notification" }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "http:ActionSendData",
+              "version": 3,
+              "mapper": {
+                "url": "http://vendorloom-api:8000/approvals/notify",
+                "method": "post"
+              },
+              "metadata": {
+                "designer": { "x": 900, "y": 100, "name": "Escalate >$2.5k Finance Approval" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

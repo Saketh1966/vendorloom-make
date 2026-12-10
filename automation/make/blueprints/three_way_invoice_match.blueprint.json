@@ -1,0 +1,33 @@
+{
+  "name": "VendorLoom — AP 3-Way PO / Goods Receipt / Invoice Matcher",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 0, "y": 0, "name": "Vendor Invoice Webhook" }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "mapper": {
+        "url": "http://vendorloom-api:8000/invoices/match",
+        "method": "post",
+        "headers": [{ "name": "X-API-Key", "value": "{{connections.vendorloomKey}}" }],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{{1.body}}"
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0, "name": "Run 3-Way Match Verification" }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true }
+  }
+}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vendorloom"
+version = "0.1.0"
+description = "Intelligent procurement automation, multi-quote scoring, 3-way PO matching & Make scenario blueprints."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Saketh1966" }]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
+  "pydantic>=2.9.0",
+  "pydantic-settings>=2.6.0",
+  "typer>=0.12.5",
+  "pandas>=2.2.3",
+  "matplotlib>=3.9.2",
+  "streamlit>=1.39.0",
+  "httpx>=0.27.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.3",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.7.0",
+]
+
+[project.scripts]
+vendorloom = "vendorloom.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vendorloom"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.db
+*.sqlite
+*.sqlite3
+.env
+data/vendorloom.db
+logs/

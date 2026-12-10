@@ -1,0 +1,10 @@
+services:
+  vendorloom-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      VENDORLOOM_DB_PATH: /app/data/vendorloom.db
+      VENDORLOOM_API_KEY: ${VENDORLOOM_API_KEY:-dev-vendorloom-key-change-me}
+    volumes:
+      - ./data:/app/data
